@@ -1,0 +1,95 @@
+### Registration
+
+To process the module registration message, override the `processRegistrationRequest` method in your `MessageProcessor`. From this method you must return a [`ModuleRegistrationResponse`](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/ModuleRegistrationResponse.html) describing what your lambda-function can do and what it requires to contact your service, such as an API key.
+
+#### Event Registration
+
+If you're writing a lambda-function that can handle event and analytics data, you'll specify that your service supports certain types of events in your `ModuleRegistrationResponse`. This means you will only receive data when those events occur. The possible event types are:
+
+1. Application State Transition
+2. Custom Event
+3. Error
+4. Privacy Setting Change
+5. Product Action
+6. Push Message Receipt
+7. Push Subscription
+8. Screen View
+9. Session Start
+10. Session End
+11. User Attribute Change
+12. User Identity Change
+
+[See here for brief descriptions of each event type](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/eventprocessing/Event.Type.html).
+
+#### Audience Registration
+
+Registering for Audience will allow your lambda function to receive Audience Subscription and Membership events. During registration you will need to specify the account-level settings that your integration requires, such as an API key, as well as audience-level settings, such as an audience ID.
+
+[See here for more info on AudienceProcessingRegistration](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/AudienceProcessingRegistration.html)
+
+### Sample Registration
+
+Refer to the sample project or the simple example below, which shows how to subscribe for both Event Processing and Audience:
+
+```java
+ @Override
+    public ModuleRegistrationResponse processRegistrationRequest(ModuleRegistrationRequest request) {
+        ModuleRegistrationResponse response = new ModuleRegistrationResponse(NAME, "1.0");
+        response.setDescription("Sample Integration");
+
+        //Set the permissions - the device and user identities that this service can have access to
+        Permissions permissions = new Permissions();
+        permissions.setUserIdentities(
+                Arrays.asList(
+                        new UserIdentityPermission(UserIdentity.Type.EMAIL, Identity.Encoding.RAW),
+                        new UserIdentityPermission(UserIdentity.Type.CUSTOMER, Identity.Encoding.RAW)
+                )
+        );
+        response.setPermissions(permissions);
+
+        //the extension needs to define the settings it needs in order to connect to its respective service(s).
+        //you can using different settings for Event Processing vs. Audience Processing, but in this case
+        //we'll just use the same object, specifying that only an API key is required for each.
+        List<Setting> processorSettings = Arrays.asList(
+                new TextSetting(SETTING_API_KEY, "API Key").setIsRequired(true)
+        );
+
+        //specify the supported event types. you should override the parent MessageProcessor methods
+        //that correlate to each of these event types.
+        List<Event.Type> supportedEventTypes = Arrays.asList(
+                Event.Type.CUSTOM_EVENT,
+                Event.Type.PUSH_SUBSCRIPTION,
+                Event.Type.PUSH_MESSAGE_RECEIPT,
+                Event.Type.USER_ATTRIBUTE_CHANGE,
+                Event.Type.USER_IDENTITY_CHANGE);
+
+        //this extension only supports event data coming from Android and iOS devices
+        List<RuntimeEnvironment.Type> environments = Arrays.asList(
+                RuntimeEnvironment.Type.ANDROID,
+                RuntimeEnvironment.Type.IOS);
+
+        //finally use all of the above to assemble the EventProcessingRegistration object and set it in the response
+        EventProcessingRegistration eventProcessingRegistration = new EventProcessingRegistration()
+                .setSupportedRuntimeEnvironments(environments)
+                .setAccountSettings(processorSettings)
+                .setSupportedEventTypes(supportedEventTypes);
+        response.setEventProcessingRegistration(eventProcessingRegistration);
+
+        //Segmentation/Audience registration and processing is treated separately from Event processing
+        //Audience integrations are configured separately in the mParticle UI
+        //Customers can configure a different set of account-level settings (such as API key here), and
+        //Segment-level settings (Mailing List ID here).
+        List<Setting> subscriptionSettings = new LinkedList<>();
+        subscriptionSettings.add(new IntegerSetting(SETTING_MAILING_LIST_ID, "Mailing List ID"));
+
+        AudienceProcessingRegistration audienceRegistration = new AudienceProcessingRegistration()
+                .setAccountSettings(processorSettings)
+                .setAudienceSubscriptionSettings(subscriptionSettings);
+        response.setAudienceProcessingRegistration(audienceRegistration);
+        return response;
+    }
+```
+
+### Next Step
+
+[Continue on to Event Processing](https://github.com/mParticle/mparticle-sdk-java/wiki/Event-Processing)
