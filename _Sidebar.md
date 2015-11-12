@@ -7,6 +7,7 @@
 
 #### Module Registration
 
+* [Permissions](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#user-and-device-id-permissions)
 * [Event Registration](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#event-registration)
 * [Audience Registration](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#audience-registration)
 
