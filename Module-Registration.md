@@ -2,9 +2,17 @@
 
 To process the module registration message, override the `processRegistrationRequest` method in your `MessageProcessor`. From this method you must return a [`ModuleRegistrationResponse`](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/ModuleRegistrationResponse.html) describing what your lambda-function can do and what it requires to contact your service, such as an API key.
 
+#### User and Device ID Permissions
+
+All users and data in the mParticle platform are associated with a set of device IDs such as Apple IDFA, and a set of identities such as Email. Event data and audience data received by your lambda function will always be associated with a user, but your lambda function must register for permission to receive each ID. 
+
+If you mark a device id or user identity as required, only users and their associated data that **contain at least 1** of these IDs will be sent to your lambda function.
+
+See the example below or [the javadocs](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/Permissions.html) for more information on populating the `Permissions` object in your `ModuleRegistrationResponse` response.
+
 #### Event Registration
 
-If you're writing a lambda-function that can handle event and analytics data, you'll specify that your service supports certain types of events in your `ModuleRegistrationResponse`. This means you will only receive data when those events occur. The possible event types are:
+If you're writing a lambda function that can handle event and analytics data, you'll specify that your service supports certain types of events in your `ModuleRegistrationResponse`. This means you will only receive data when those events occur. The possible event types are:
 
 1. Application State Transition
 2. Custom Event
