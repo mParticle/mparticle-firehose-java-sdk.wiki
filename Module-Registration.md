@@ -31,7 +31,10 @@ If you're writing a lambda function that can handle event and analytics data, yo
 
 #### Audience Registration
 
-Registering for Audience will allow your lambda function to receive Audience Subscription and Membership events. During registration you will need to specify the account-level settings that your integration requires, such as an API key, as well as audience-level settings, such as an audience ID.
+Registering for Audience will allow your lambda function to receive Audience Subscription and Membership messages. During registration your lambda functions needs to specify the settings required to map and send audience data from mParticle to your service: 
+* (required) user modifiable account settings that your integration requires, such as an API key
+* (optional) user modifiable audience-specific settings such as an audience ID
+* (optional) internal audience-specific settings. These should be marked as not visible, so that users of the mParticle console cannot modify them. You can modify the values of these settings in your response to Audience Membership messages.
 
 [See here for more info on AudienceProcessingRegistration](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/AudienceProcessingRegistration.html)
 
@@ -89,6 +92,9 @@ Refer to the sample project or the simple example below, which shows how to subs
         //Segment-level settings (Mailing List ID here).
         List<Setting> subscriptionSettings = new LinkedList<>();
         subscriptionSettings.add(new IntegerSetting(SETTING_MAILING_LIST_ID, "Mailing List ID"));
+        Setting invisibleSetting = new IntegerSetting(SETTING_INTERNAL_LIST_ID, "Internal ID");
+        invisibleSetting.setIsVisibile(false);
+        subscriptionSettings.add(invisibleSetting);
 
         AudienceProcessingRegistration audienceRegistration = new AudienceProcessingRegistration()
                 .setAccountSettings(processorSettings)
