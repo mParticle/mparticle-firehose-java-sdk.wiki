@@ -1,4 +1,4 @@
-# Getting Started
+# [Getting Started](https://github.com/mParticle/mparticle-sdk-java/wiki)
 * [Overview](https://github.com/mParticle/mparticle-sdk-java/wiki/Getting-Started)
 * [Cloning the Sample Project](https://github.com/mParticle/mparticle-sdk-java/wiki/Getting-Started)
 
