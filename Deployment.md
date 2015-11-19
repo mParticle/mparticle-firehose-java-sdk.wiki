@@ -1,0 +1,36 @@
+Once you've completed development and feel you've sufficiently tested your lambda function, the next step is to register and add it to the mParticle platform. This is a multistep process:
+
+### Step 1 - Grant Permissions
+
+You will need to grant mParticle permissions to call your lambda function. Using the Amazon CLI tool, execute the commands below, altering them for your environment:
+
+- change the `function-name` to the full ARN of your lambda function. This can be found by navigating to your [AWS Lambda console](https://console.aws.amazon.com/lambda/home#/functions) and selecting your lambda function.
+- you should be using an alias for your lambda function to allow for additional development and testing while your integration is live. In the commands below, be sure to append your production alias name to your lambda-function's ARN. The examples below use an alias named "production". [See here for more information on Aliases](http://docs.aws.amazon.com/lambda/latest/dg/aliases-intro.html).
+- `statement-id` must be unique - if you receive an error stating that the provided `statement-id` already exists, increment the statement-id(s) to a higher value.
+
+```sh
+aws lambda add-permission \
+--region us-east-1 \
+--function-name arn:aws:lambda:us-east-1:123456789:function:myLambdaFunction:production \
+--statement-id 1 \
+--principal 338661164609 \
+--action lambda:InvokeFunction
+```
+```sh
+aws lambda add-permission \
+--region us-east-1 \
+--function-name arn:aws:lambda:us-east-1:123456789:function:myLambdaFunction:production \
+--statement-id 2 \
+--principal 457804467337 \
+--action lambda:InvokeFunction
+```
+
+### Step 2 - Notify mParticle and send logo
+
+Once permissions have been granted, mParticle will use an internal tool to send a registration request to your lambda function. We will work with you to ensure that your registration response looks correct and that it includes what's necessary for your service. 
+
+mParticle requires a **high-resolution** logo to represent your service in our dashboard. The logo should ideally have a transparent background, and must be easily readable when set on top of a white or light-colored page.
+
+### Step 3 - Final testing and release
+
+Once your lambda-function has been registered and added to the mParticle platform, we will work with you to perform final testing prior to making your service available to all mParticle customers.
