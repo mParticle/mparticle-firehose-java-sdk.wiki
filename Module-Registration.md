@@ -2,6 +2,17 @@
 
 To process the module registration message, override the `processRegistrationRequest` method in your `MessageProcessor`. From this method you must return a [`ModuleRegistrationResponse`](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/ModuleRegistrationResponse.html) describing what your lambda-function can do and what it requires to contact your service, such as an API key.
 
+#### 1. Creating your `ModuleRegistrationResponse` and Describing your Service
+
+Users of the mParticle platform will see the result of your module registration within our website's user interface. You should set a human-readable title for your service (such as your company's name), as well as a short description of your company. 
+
+Override the `processRegistrationRequest` method in your `MessageProcessor` and add the following code, customized for your service:
+
+```java
+ModuleRegistrationResponse response = new ModuleRegistrationResponse("My Company Name", "1.0");
+response.setDescription("A short marketing description of what my company does.");
+```
+
 #### User and Device ID Permissions
 
 All users and data in the mParticle platform are associated with a set of device IDs such as Apple IDFA, and a set of identities such as Email. Event data and audience data received by your lambda function will always be associated with a user, but your lambda function must register for permission to receive each ID. 
