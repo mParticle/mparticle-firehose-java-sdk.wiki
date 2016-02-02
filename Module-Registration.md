@@ -4,13 +4,13 @@ To process the module registration message, override the `processRegistrationReq
 
 #### 1. Creating your `ModuleRegistrationResponse` and Describing your Service
 
-Users of the mParticle platform will see the result of your module registration within our website's user interface. You should set a human-readable title for your service (such as your company's name), as well as a short description of your company. 
+Users of the mParticle platform will see the result of your module registration within our website's user interface. You should set a human-readable title for your service (such as your company's name), as well as a short description of your company including a link to your company's website.
 
 Override the `processRegistrationRequest` method in your `MessageProcessor` and add the following code, customized for your service:
 
 ```java
 ModuleRegistrationResponse response = new ModuleRegistrationResponse("My Company Name", "1.0");
-response.setDescription("A short marketing description of what my company does.");
+response.setDescription(""A short marketing description of what your company does with a <a href=\"http://www.yourcompany.com\" target=\"_blank\">link to your website</a>."");
 ```
 
 #### 2. Add User and Device ID Permissions
@@ -56,8 +56,8 @@ Refer to the sample project or the simple example below, which shows how to subs
 ```java
  @Override
     public ModuleRegistrationResponse processRegistrationRequest(ModuleRegistrationRequest request) {
-        ModuleRegistrationResponse response = new ModuleRegistrationResponse(NAME, "1.0");
-        response.setDescription("Sample Integration");
+        ModuleRegistrationResponse response = new ModuleRegistrationResponse("My Company Name", "1.0");
+        response.setDescription("A short marketing description of what your company does with a <a href=\"http://www.yourcompany.com\" target=\"_blank\">link to your website</a>.");
 
         //Set the permissions - the device and user identities that this service can have access to
         Permissions permissions = new Permissions();
