@@ -10,7 +10,7 @@ Override the `processRegistrationRequest` method in your `MessageProcessor` and 
 
 ```java
 ModuleRegistrationResponse response = new ModuleRegistrationResponse("My Company Name", "1.0");
-response.setDescription("A short marketing description of what your company does with a <a href=\"http://www.yourcompany.com\" target=\"_blank\">link to your website</a>.\"");
+response.setDescription("<a href=\"http://www.yourcompany.com\" target=\"_blank\">Company Name</a> A short marketing description of what your company does.\"");
 ```
 
 #### 2. Add User and Device ID Permissions
