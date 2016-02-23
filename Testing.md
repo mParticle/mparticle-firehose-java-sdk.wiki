@@ -7,4 +7,6 @@ In order to ensure that your lambda function works correctly, we recommend unit 
 
 ### Integration Testing
 
-You can send JSON messages manually to into your lambda function via the AWS-lambda console. [Go here for sample JSON to use](https://github.com/mParticle/mparticle-sdk-java/tree/master/mparticle-sdk-java-samples/json).
+You can send JSON messages manually into your lambda function via the AWS-lambda console. 
+
+[See here for sample JSON that you can use](https://github.com/mParticle/mparticle-sdk-java/tree/master/mparticle-sdk-java-samples/json).
