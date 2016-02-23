@@ -8,8 +8,9 @@
 #### Module Registration
 * [Description](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#1-creating-your-moduleregistrationresponse-and-describing-your-service)
 * [Permissions](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#2-add-user-and-device-id-permissions)
-* [Event Registration](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#3-event-registration)
-* [Audience Registration](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#4-audience-registration)
+* [Account Settings](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#3-account-settings)
+* [Event Registration](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#4-event-registration)
+* [Audience Registration](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#5-audience-registration)
 
 #### Event Processing
 
