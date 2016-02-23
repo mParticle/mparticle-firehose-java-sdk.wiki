@@ -26,15 +26,15 @@ See the example below or [the javadocs](http://docs.mparticle.com/includes/java-
 Once we enable your Firehose integration, all mParticle customers will have access to enable it for their account, and your Lambda function must be able to correctly identify the customer to process and send the data to your platform. For example, if your service uses an API key for authentication:
 
 1. Your Lambda function must include an account setting representing the API key  (marking it as **required and confidential**) in the `ModuleRegistrationResponse`.
-2. When customers attempt to enable your integration via mParticle, they will be required to input an API key that you have issued them.
-3. mParticle will begin sending data to your Lambda function, and we will include the value of the API key associated with that customer.
+2. When customers configure your integration via mParticle, they will be required to enter the API key that you have issued them.
+3. Once enabled, mParticle will send data to your Lambda function including the value of the API key associated with that customer.
 4. Your Lambda function can then use that API key to make authenticated calls to your API or service.
 
 Settings need to be registered individually for Event and Audience-based integrations. Each setting will appear in the mParticle UI (unless marked as not-visible), and must contain the following:
 
 1. An ID - you will use this in step #4 above to extract the setting value.
-2. A short, human-readable name
-3. A description of what the key means in the context of your system
+2. A short, human-readable name. 
+3. A description of what the setting means in the context of your service. This is used as the tooltip in the mParticle platform.
 
 See the following code snippet, the full example below, or the [Javadocs](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/Setting.html) for more on the various types of settings and properties of settings.
 
