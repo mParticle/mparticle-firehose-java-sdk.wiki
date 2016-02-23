@@ -21,7 +21,38 @@ If you mark a device id or user identity as required, only users and their assoc
 
 See the example below or [the javadocs](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/Permissions.html) for more information on populating the `Permissions` object in your `ModuleRegistrationResponse` response.
 
-#### 3. Event Registration
+#### 3. Account Settings
+
+Once we enable your Firehose integration, all mParticle customers will have access to enable it for their account, and your Lambda function must be able to correctly identify the customer to process and send the data to your platform. For example, if your service uses an API key for authentication:
+
+1. Your Lambda function must include an account setting representing the API key  (marking it as **required and confidential**) in the `ModuleRegistrationResponse`.
+2. When customers attempt to enable your integration via mParticle, they will be required to input an API key that you have issued them.
+3. mParticle will begin sending data to your Lambda function, and we will include the value of the API key associated with that customer.
+4. Your Lambda function can then use that API key to make authenticated calls to your API or service.
+
+Settings need to be registered individually for Event and Audience-based integrations. Each setting will appear in the mParticle UI (unless marked as not-visible), and must contain the following:
+
+1. An ID - you will use this in step #4 above to extract the setting value.
+2. A short, human-readable name
+3. A description of what the key means in the context of your system
+
+See the following code snippet, the full example below, or the [Javadocs](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/Setting.html) for more on the various types of settings and properties of settings.
+
+```java
+List<Setting> eventSettings = new ArrayList<>();
+Setting apiKey = new TextSetting("apiKey", "API Key")
+    .setIsRequired(true)
+    .setIsConfidential(true)
+    .setDescription("Your API key issued by <insert company here>.");
+eventSettings.add(apiKey);
+eventProcessingRegistration.setAccountSettings(eventSettings);
+
+List<Setting> audienceSettings = new ArrayList<>();
+audienceSettings.add(apiKey);
+audienceProcessingRegistration.setAccountSettings(audienceSettings);
+```
+
+#### 4. Event Registration
 
 If you're writing a lambda function that can handle event and analytics data, you'll specify that your service supports certain types of events in your `ModuleRegistrationResponse`. This means you will only receive data when those events occur. The possible event types are:
 
@@ -40,7 +71,7 @@ If you're writing a lambda function that can handle event and analytics data, yo
 
 [See here for brief descriptions of each event type](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/eventprocessing/Event.Type.html).
 
-#### 4. Audience Registration
+#### 5. Audience Registration
 
 Registering for Audience will allow your lambda function to receive Audience Subscription and Membership messages. During registration your lambda functions needs to specify the settings required to map and send audience data from mParticle to your service: 
 * (required) user modifiable account settings that your integration requires, such as an API key
@@ -48,6 +79,7 @@ Registering for Audience will allow your lambda function to receive Audience Sub
 * (optional) internal audience-specific settings. These should be marked as not visible, so that users of the mParticle console cannot modify them. You can modify the values of these settings in your response to Audience Membership messages.
 
 [See here for more info on AudienceProcessingRegistration](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/AudienceProcessingRegistration.html)
+
 
 ### Sample Registration
 
@@ -73,7 +105,10 @@ Refer to the sample project or the simple example below, which shows how to subs
         //you can using different settings for Event Processing vs. Audience Processing, but in this case
         //we'll just use the same object, specifying that only an API key is required for each.
         List<Setting> processorSettings = Arrays.asList(
-                new TextSetting(SETTING_API_KEY, "API Key").setIsRequired(true)
+               new TextSetting("apiKey", "API Key")
+                  .setIsRequired(true)
+                  .setIsConfidential(true)
+                  .setDescription("Your API key issued by <insert company here>.");
         );
 
         //specify the supported event types. you should override the parent MessageProcessor methods
@@ -104,7 +139,7 @@ Refer to the sample project or the simple example below, which shows how to subs
         List<Setting> subscriptionSettings = new LinkedList<>();
         subscriptionSettings.add(new IntegerSetting(SETTING_MAILING_LIST_ID, "Mailing List ID"));
         Setting invisibleSetting = new IntegerSetting(SETTING_INTERNAL_LIST_ID, "Internal ID");
-        invisibleSetting.setIsVisibile(false);
+        invisibleSetting.setIsVisible(false);
         subscriptionSettings.add(invisibleSetting);
 
         AudienceProcessingRegistration audienceRegistration = new AudienceProcessingRegistration()
