@@ -4,7 +4,7 @@ Once you've completed development and feel you've sufficiently tested your lambd
 
 You will need to grant mParticle permissions to call your lambda function. Using the Amazon CLI tool, execute the commands below, altering them for your environment:
 
-- change the `function-name` to the full ARN of your lambda function. This can be found by navigating to your [AWS Lambda console](https://console.aws.amazon.com/lambda/home#/functions) and selecting your lambda function.
+- change the `--function-name` argument (`arn:aws:lambda:us-east-1:123456789:function:myLambdaFunction:production`) to the full ARN of your lambda function. This can be found by navigating to your [AWS Lambda console](https://console.aws.amazon.com/lambda/home#/functions) and selecting your lambda function.
 - you should be using an alias for your lambda function to allow for additional development and testing while your integration is live. In the commands below, be sure to append your production alias name to your lambda-function's ARN. The examples below use an alias named "production". [See here for more information on Aliases](http://docs.aws.amazon.com/lambda/latest/dg/aliases-intro.html).
 - `statement-id` must be unique - if you receive an error stating that the provided `statement-id` already exists, increment the statement-id(s) to a higher value.
 
