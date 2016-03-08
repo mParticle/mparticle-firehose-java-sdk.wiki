@@ -11,6 +11,7 @@
 * [Account Settings](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#3-account-settings)
 * [Event Registration](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#4-event-registration)
 * [Audience Registration](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#5-audience-registration)
+* [Verifying](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#verifying)
 
 #### Event Processing
 
@@ -25,7 +26,8 @@
 
 # Testing
 * [Overview](https://github.com/mParticle/mparticle-sdk-java/wiki/Testing)
-* [Unit Testing](https://github.com/mParticle/mparticle-sdk-java/wiki/Testing#unit-testing)
+* [Registration Testing](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration#verifying)
+* [Additional Unit Testing](https://github.com/mParticle/mparticle-sdk-java/wiki/Testing#additional-unit-testing)
 * [Integration Testing](https://github.com/mParticle/mparticle-sdk-java/wiki/Testing#integration-testing)
 
 # Deployment
