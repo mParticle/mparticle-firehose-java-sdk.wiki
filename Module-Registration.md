@@ -13,11 +13,23 @@ ModuleRegistrationResponse response = new ModuleRegistrationResponse("My Company
 response.setDescription("<a href=\"http://www.yourcompany.com\" target=\"_blank\">Company Name</a> A short marketing description of what your company does.\"");
 ```
 
-#### 2. Add User and Device ID Permissions
+#### 2. Permissions
 
+##### Device IDs and User IDs
 All users and data in the mParticle platform are associated with a set of device IDs such as Apple IDFA, and a set of identities such as Email. Event data and audience data received by your lambda function will always be associated with a user, but your lambda function must register for permission to receive each ID. 
 
 If you mark a device id or user identity as required, only users and their associated data that **contain at least 1** of these IDs will be sent to your lambda function.
+
+##### Location and IP Address
+
+All mParticle event data can also be associated with location information, and your Firehose integration requires special permissions to access it. Depending on the app and how it has instrumented the mParticle SDK, location information may originate from the device sensors or may be determine to varying degrees of accuracy using reverse IP lookup. If your service needs access to location, you must request access by setting `allowAccessLocation` to `true` on the `Permissions` object of your module registration response:
+
+    permissions.setAllowAccessLocation(true);
+
+Data can be sent into the mParticle platform via one of our native or web SDKs, as well as our server-to-server APIs, and will have an associated IP address of the originating client. If your service needs access to the IP address, you must request access by setting `allowAccessIpAddress` to `true` on the `Permissions` object of your module registration response:
+
+    permissions.setAllowAccessIpAddress(true);
+
 
 See the example below or [the javadocs](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/Permissions.html) for more information on populating the `Permissions` object in your `ModuleRegistrationResponse` response.
 
