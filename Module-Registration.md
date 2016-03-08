@@ -162,6 +162,9 @@ Refer to the sample project or the simple example below, which shows how to subs
     }
 ```
 
+### Verifying
+
+Once you have completed the implementation of your registration, you must send the result to mParticle for verification. See [the testing section of this wiki](https://github.com/mParticle/mparticle-sdk-java/wiki/Testing#registration-testing) for more information.
 ### Next Step
 
 [Continue on to Event Processing](https://github.com/mParticle/mparticle-sdk-java/wiki/Event-Processing)
