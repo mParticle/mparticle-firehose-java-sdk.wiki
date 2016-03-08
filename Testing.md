@@ -4,7 +4,7 @@ Prior to deployment, please send mParticle the JSON result of your registration 
 
 #### Unit tests in the sample project
 
-The latest Firehose Sample integration includes a unit test which will output the result of your registration function. See the [Sample Firehose Integration README](https://github.com/mParticle/firehose-sample#registration-json) for more information. This is the quickest way to very the result of your registration function.
+The latest Firehose Sample integration includes a unit test which will output the result of your registration function. See the [Sample Firehose Integration README](https://github.com/mParticle/firehose-sample#registration-json) for more information. This is the quickest way to verify the contents of your module registration.
 
 #### Manually send in a registration request via the AWS console
 
