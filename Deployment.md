@@ -34,3 +34,15 @@ mParticle requires a **high-resolution** logo to represent your service in our d
 ### Step 3 - Final testing and release
 
 Once your lambda-function has been registered and added to the mParticle platform, we will work with you to perform final testing prior to making your service available to all mParticle customers.
+
+# Data Rate and Volume
+
+mParticle servers will stream data to your function at the same rate at which it is received. By default, AWS lambda allows for 100 concurrent executions of your function. If your lambda function reaches this limit, mParticle will continually retry requests with a back-off until they have succeeded. *If you are expecting a large customer integration, it is recommended that you request a higher limit by opening a case with AWS Support*. 
+
+[See here for more information on AWS rate limiting and how to increase your limit](https://aws.amazon.com/lambda/faqs/#scalability).
+
+Keep this in mind as you're developing your lambda function as it may determine how it should process and to which of your APIs you should send data. Data rate and volume will depend on:
+
+1. The size of the customer that has enabled your integration.
+2. The amount of/types of data for which you register.
+3. If you've registered to receive Audience data, the volatility and size of a given customer's audiences.
