@@ -32,3 +32,4 @@
 
 # Deployment
 * [Overview](https://github.com/mParticle/mparticle-sdk-java/wiki/Deployment)
+* [Data Rate and Volume](https://github.com/mParticle/mparticle-sdk-java/wiki/Deployment#data-rate-and-volume)
