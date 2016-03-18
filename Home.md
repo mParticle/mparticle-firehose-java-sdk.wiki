@@ -14,7 +14,7 @@ mParticle aims to allow our customers to send their data wherever they want it t
 
 ### Maven/Gradle
 
-mParticle deploys the Java SDK to Maven Centra at the `com.mparticle:java-sdk` artifact:
+mParticle deploys the Java SDK to Maven Central as the `com.mparticle:java-sdk` artifact:
 
 ```groovy
 dependencies {
