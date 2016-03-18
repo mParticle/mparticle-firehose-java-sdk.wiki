@@ -14,32 +14,21 @@ mParticle aims to allow our customers to send their data wherever they want it t
 
 ### Maven/Gradle
 
-mParticle makes the binary jar of this library available via our Maven server which can be added to a Gradle-based build by adding the following custom repository:
-
-```groovy
-repositories {
-    mavenCentral()
-    //for now the SDK is only available via mParticle's Maven server
-    //rather than Maven Central
-    maven { url "http://maven.mparticle.com/" }
-}
-```
-
-You can then reference the `com.mparticle:java-sdk` artifact:
+mParticle deploys the Java SDK to Maven Centra at the `com.mparticle:java-sdk` artifact:
 
 ```groovy
 dependencies {
     compile (
             'com.amazonaws:aws-lambda-java-core:1.1.0',
             'com.amazonaws:aws-lambda-java-events:1.1.0',
-            'com.mparticle:java-sdk:1.0.+'
+            'com.mparticle:java-sdk:1.1.+'
     )
 }
 ```
 
 #### Publish to a local Maven repo
 
-Rather than using mParticle's Maven server, you can also publish the library to your local Maven server by cloning this repo and invoking the following:
+Rather than using Maven Central, you can also publish the library to your local Maven server by cloning this repo and invoking the following:
 
     ./gradlew publishToMavenLocal
 
