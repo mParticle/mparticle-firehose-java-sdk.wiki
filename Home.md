@@ -12,6 +12,10 @@ mParticle aims to allow our customers to send their data wherever they want it t
 
 ## Including this Library
 
+### Java Version
+
+Releases of this library are compiled using **JDK 1.8** - any project using this library must also be compiled using **JDK 1.8**.
+
 ### Maven/Gradle
 
 mParticle deploys the Java SDK to Maven Central as the `com.mparticle:java-sdk` artifact:
