@@ -73,13 +73,15 @@ If you're writing a lambda function that can handle event and analytics data, yo
 3. Error
 4. Privacy Setting Change
 5. Product Action
-6. Push Message Receipt
-7. Push Subscription
-8. Screen View
-9. Session Start
-10. Session End
-11. User Attribute Change
-12. User Identity Change
+6. Promotion Action
+7. Impression
+8. Push Message Receipt
+9. Push Subscription
+10. Screen View
+11. Session Start
+12. Session End
+13. User Attribute Change
+14. User Identity Change
 
 [See here for brief descriptions of each event type](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/eventprocessing/Event.Type.html).
 
