@@ -8,7 +8,7 @@ mParticle aims to allow our customers to send their data wherever they want it t
 
 ### Java SDK Javadocs
 
-[Check out the javadocs here](http://docs.mparticle.com/includes/java-sdk-javadocs/)
+[Check out the javadocs here](http://docs.mparticle.com/includes/java-sdk-javadocs/index.html)
 
 ## Including this Library
 
