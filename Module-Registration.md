@@ -82,6 +82,7 @@ If you're writing a lambda function that can handle event and analytics data, yo
 12. Session End
 13. User Attribute Change
 14. User Identity Change
+15. Attribution
 
 [See here for brief descriptions of each event type](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/eventprocessing/Event.Type.html).
 
