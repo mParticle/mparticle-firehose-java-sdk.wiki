@@ -47,6 +47,9 @@ Settings need to be registered individually for Event and Audience-based integra
 1. An ID - you will use this in step #4 above to extract the setting value.
 2. A short, human-readable name. 
 3. A description of what the setting means in the context of your service. This is used as the tooltip in the mParticle platform.
+4. The data type of the setting
+5. Required flag - if true, mutual customers will be required to enter a value for this setting to configure the integration
+6. Confidential flag - if true, the value entered will be masked in the mParticle UI once set
 
 See the following code snippet, the full example below, or the [Javadocs](http://docs.mparticle.com/includes/java-sdk-javadocs/com/mparticle/sdk/model/registration/Setting.html) for more on the various types of settings and properties of settings.
 
