@@ -4,7 +4,7 @@ To process the module registration message, override the `processRegistrationReq
 
 #### 1. Creating your `ModuleRegistrationResponse` and Describing your Service
 
-Users of the mParticle platform will see the result of your module registration within our website's user interface. You should set a human-readable title for your service (such as your company's name), as well as a short description of your company including a link to your company's website.
+Users of the mParticle platform will see the result of your module registration within our website's user interface. You should set a human-readable title for your service (such as your company's name), as well as a short description of your company including a link to your company's website, and it should be less than 230 characters.
 
 Override the `processRegistrationRequest` method in your `MessageProcessor` and add the following code, customized for your service:
 
