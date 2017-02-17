@@ -37,4 +37,4 @@ In the example above, incoming data is deserialized to a `Message` object, and p
 
 ### Next Step
 
-Continue on to [Implementing the MessageProcessor](https://github.com/mParticle/mparticle-sdk-java/wiki/Message-Processor) to learn the types of `Message` objects and how to process them.
+Continue on to [Implementing the MessageProcessor](https://github.com/mParticle/mparticle-firehose-java-sdk/wiki/Message-Processor) to learn the types of `Message` objects and how to process them.

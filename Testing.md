@@ -8,7 +8,7 @@ The latest Firehose Sample integration includes a unit test which will output th
 
 #### Manually send in a registration request via the AWS console
 
-If you're unable to run the unit tests, you may also deploy your function to AWS and then use this sample JSON ([also available here](https://github.com/mParticle/mparticle-sdk-java/blob/master/mparticle-sdk-java-samples/json/ModuleRegistrationRequest.json)) as a test event within the AWS console:
+If you're unable to run the unit tests, you may also deploy your function to AWS and then use this sample JSON ([also available here](https://github.com/mParticle/mparticle-firehose-java-sdk/blob/master/examples/json/ModuleRegistrationRequest.json)) as a test event within the AWS console:
 
 ```json
 {
@@ -30,4 +30,4 @@ In order to ensure that your lambda function works correctly, we recommend unit 
 
 You can send JSON messages manually into your lambda function via the AWS-lambda console. 
 
-[See here for sample JSON that you can use](https://github.com/mParticle/mparticle-sdk-java/tree/master/mparticle-sdk-java-samples/json).
+[See here for sample JSON that you can use](https://github.com/mParticle/mparticle-firehose-java-sdk/tree/master/examples/json).

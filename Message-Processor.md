@@ -11,4 +11,4 @@ To get started creating your `MessageProcessor`, if you're using the [sample pro
 
 ### Next Step
 
-[Responding to the Module Registration `Message`](https://github.com/mParticle/mparticle-sdk-java/wiki/Module-Registration)
+[Responding to the Module Registration `Message`](https://github.com/mParticle/mparticle-firehose-java-sdk/wiki/Module-Registration)
