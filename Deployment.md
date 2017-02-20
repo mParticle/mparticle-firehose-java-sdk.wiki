@@ -31,6 +31,8 @@ Once permissions have been granted, mParticle will use an internal tool to send 
 
 mParticle requires a **high-resolution** logo to represent your service in our dashboard. The logo should ideally have a transparent background, and must be easily readable when set on top of a white or light-colored page.
 
+Provide mParticle with credentials for the required fields from your registration response for testing configuration.
+
 ### Step 3 - Final testing and release
 
 Once your lambda-function has been registered and added to the mParticle platform, we will work with you to perform final testing prior to making your service available to all mParticle customers.
