@@ -29,7 +29,7 @@ aws lambda add-permission \
 
 Once permissions have been granted, mParticle will use an internal tool to send a registration request to your lambda function. We will work with you to ensure that your registration response looks correct and that it includes what's necessary for your service. 
 
-mParticle requires a **high-resolution** logo to represent your service in our dashboard. The logo should ideally have a transparent background, and must be easily readable when set on top of a white or light-colored page.
+mParticle requires a **high-resolution** logo to represent your service in our dashboard. The logo should ideally have a transparent background in vector format (svg), and must be easily readable when set on top of a white or light-colored page.
 
 Provide mParticle with credentials for the required fields from your registration response for testing configuration.
 
